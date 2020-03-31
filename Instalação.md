@@ -74,7 +74,7 @@ Tendo feito isso, reinicie o serviço ssh em cada nó com:
 service ssh restart
 ```
 
-### Aglomerado Kafka (realizar em todos os nós)
+### Aglomerado Kafka (realizar somente no nó mestre)
 
 Antes de se instalar o Apache Kafka, é necessário ter o Zookeeper disponível e em execução. O Zookeeper é um serviço de código aberto para manter informações de configuração, fornecendo sincronização distribuída, nomeando e fornecendo serviços de grupo.
 
@@ -147,7 +147,7 @@ source ~/.bashrc
 Acesse o arquivo `hadoop-env.sh` com:
 
 ```
-/opt/hadoop/etc/hadoop/hadoop-env.sh
+nano /opt/hadoop/etc/hadoop/hadoop-env.sh
 ```
 
 Insira ao final deste arquivo:
@@ -264,10 +264,10 @@ Adicione o nó mestre ao arquivo:
 master
 ```
 
-Acesse o arquivo `slaves` com:
+Acesse o arquivo `workers` com:
 
 ```
-sudo nano /opt/hadoop/etc/hadoop/slaves
+sudo nano /opt/hadoop/etc/hadoop/workers
 ```
 
 Adicione os nós escravos ao arquivo:
@@ -291,7 +291,7 @@ mkdir -p /opt/hadoop_tmp/hdfs/namenode
 Crie um diretório para datanode:
 
 ```
-mkdir -p /opt/hadoop_tmp/hdfs/namenode
+mkdir -p /opt/hadoop_tmp/hdfs/datanode
 ```
 
 #### Formatar o Namenode (realizar em todos os nós)
