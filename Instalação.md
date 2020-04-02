@@ -103,7 +103,7 @@ mkdir -p /opt/kafka
 tar -xvf kafka_2.11-2.4.1.tgz -C /opt/kafka/
 ```
 
-Inicie o zookeeper pelo Kafka:
+Inicie o Zookeeper pelo Kafka:
 
 ```
 nohup /opt/kafka/kafka_2.11-2.4.1/bin/zookeeper-server-start.sh /opt/kafka/kafka_2.11-2.4.1/config/zookeeper.properties &
