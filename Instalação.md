@@ -327,6 +327,7 @@ Crie um diretório no HDFS:
 hdfs dfsadmin -safemode leave
 hadoop fs -mkdir /user
 hadoop fs -mkdir /user/app
+hadoop fs -mkdir /user/app/elasticCheckpoint
 ```
 
 Adicione o dataset ao HDFS:
