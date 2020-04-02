@@ -57,6 +57,12 @@ apt-get install python-setuptools python-dev build-essential python-pip openssh-
 pip install numpy sklearn ipython scipy python-geoip python-geoip-geolite2 netifaces scapy kafka-python
 ```
 
+Caso seu ambiente possua uma firewall ativa, adicione as permissão necessárias para que o Hadoop e o Spark possam realizar a comunicação entre os nós. Isto pode ser feito com o comando abaixo, executando-o em cada nó para todos os IPs que compõem o ambiente.
+
+```
+ufw allow from <IP_address>
+```
+
 ### Configuração da autenticação de chave pública (realizar em todos os nós)
 
 Os nós devem comunicar-se entre si para enviar e receber comandos. Para a comunicação entre os nós do aglomerado, é necessário estabelecer comunicação por ssh.
@@ -278,15 +284,13 @@ slave02
 slave03
 ```
 
-#### Preparações para o Mestre (realizar somente no nó `master`)
+#### Preparações para o Namenode e os Datanodes (realizar em todos os nós)
 
 Crie um diretório para namenode:
 
 ```
 mkdir -p /opt/hadoop_tmp/hdfs/namenode
 ```
-
-#### Preparações para os Escravos (realizar somente nos nós `slave`)
 
 Crie um diretório para datanode:
 
@@ -388,6 +392,7 @@ nano $SPARK_HOME/conf/slaves
 Adicione ao arquivo os nós escravos:
 
 ```
+localhost
 slave01
 slave02
 slave03
@@ -417,9 +422,11 @@ Por fim, crie o diretório spark-events:
 mkdir /tmp/spark-events
 ```
 
-### Elasticsearch e Kibana (realizar em todos os nós)
+### Elasticsearch e Kibana
 
 Elasticsearch e Kibana são responsáveis por fornecer a camada de visualização ao usuário, apresentando através de uma dashboard os resultados da classificação do tráfego em tempo real.
+
+## Elasticsearch (realizar em todos os nós)
 
 Instale o Elasticsearch com os comandos abaixo:
 
@@ -430,6 +437,22 @@ apt update
 apt install elasticsearch
 ```
 
+Abra o arquivo de configurações do Elasticsearch com:
+
+```
+/etc/elasticsearch/elasticsearch.yml
+```
+
+Insira no fim do arquivo o texto abaixo. O conteúdo de `<nó_atual>` deve ser substituído pelo nome do nó; por exemplo, no nó mestre este valor é `master`. Também certifique-se que o conteúdo de `discovery.seed_hosts` contém todos os nós do aglomerado, de acordo com a configuração de rede do ambiente de instalação da ferramenta.
+
+```
+cluster.name: spark
+node.name: <nó_atual>
+network.host: <nó_atual>
+discovery.seed_hosts: [master, slave01, slave02, slave03]
+cluster.initial_master_nodes: [master]
+```
+
 Inicie o Elasticsearch e o configure para iniciar automaticamente com:
 
 ```
@@ -438,10 +461,26 @@ systemctl start elasticsearch.service
 update-rc.d elasticsearch defaults 95 10
 ```
 
+## Kibana (realizar somente no nó mestre)
+
 Para instalar o Kibana, basta usar:
 
 ```
 apt install kibana
+```
+
+Abra o arquivo de configurações do Kibana com:
+
+```
+nano /etc/kibana/kibana.yml
+```
+
+Insira no fim do arquivo o texto abaixo:
+
+```
+server.port: 5601
+server.host: 0.0.0.0
+elasticsearch.hosts: ["http://master:9200"]
 ```
 
 Inicie o Kibana e o configure para iniciar automaticamente com:
