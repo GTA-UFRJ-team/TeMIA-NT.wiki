@@ -103,10 +103,10 @@ mkdir -p /opt/kafka
 tar -xvf kafka_2.11-2.4.1.tgz -C /opt/kafka/
 ```
 
-Inicie o Zookeeper pelo Kafka:
+Inicie o Zookeeper:
 
 ```
-nohup /opt/kafka/kafka_2.11-2.4.1/bin/zookeeper-server-start.sh /opt/kafka/kafka_2.11-2.4.1/config/zookeeper.properties &
+systemctl restart zookeeper
 ```
 
 ### Aglomerado Hadoop
@@ -455,7 +455,8 @@ Insira no fim do arquivo o texto abaixo. O conteúdo de `<nó_atual>` deve ser s
 ```
 cluster.name: spark
 node.name: <nó_atual>
-network.host: <nó_atual>
+network.bind_host: 0.0.0.0
+network.publish_host: <nó_atual>
 discovery.seed_hosts: [master, slave01, slave02, slave03]
 cluster.initial_master_nodes: [master]
 ```
