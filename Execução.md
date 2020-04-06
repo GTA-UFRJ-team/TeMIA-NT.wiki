@@ -18,7 +18,7 @@ O arquivo possui 4 possíveis variáveis que podem ser alteradas:
 
 4. toolPath: Determina o local onde a ferramenta está instalada. O valor padrão é `/root/gta-ids`, e somente deve ser alterado caso o usuário opte por instalar a ferramenta em outro diretório.
 
-4. clusterSlaves: Determina os nós escravos do ambiente onde a ferramenta está instalada. Deve possuir o formato "slave01,slave02,...,slave0X" caso executando em um aglomerado, ou "local" caso executando em uma única máquina.
+5. clusterSlaves: Determina os nós escravos do ambiente onde a ferramenta está instalada. Deve possuir o formato "slave01,slave02,...,slave0X" caso executando em um aglomerado, ou "local" caso executando em uma única máquina.
 
 # Executando a ferramenta
 
