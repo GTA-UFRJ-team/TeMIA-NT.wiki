@@ -1,6 +1,6 @@
 # Instalação
 
-A ferramenta RT-TAPFP, tendo em mente atender as necessidades de escalabilidade essenciais para a classificação de altas taxas de tráfego, foi desenvolvida utilizando ferramentas de código aberto que operam em aglomerados computacionais. 
+A ferramenta TeMIA-NT, tendo em mente atender as necessidades de escalabilidade essenciais para a classificação de altas taxas de tráfego, foi desenvolvida utilizando ferramentas de código aberto que operam em aglomerados computacionais. 
 
 Para facilitar o teste da ferramenta e de suas funcionalidades, foi desenvolvido um script para automatizar sua instalação em uma única máquina. Esta seção contém o guia para a instalação da ferramenta em uma única máquina a partir do script, assim como o guia para a instalação completa da ferramenta em um aglomerado computacional.
 
