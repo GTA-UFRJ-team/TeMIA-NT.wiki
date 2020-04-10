@@ -29,12 +29,12 @@ O arquivo possui 7 possíveis variáveis que podem ser alteradas, com 3 dessas s
 Após concluídas as mudanças no arquivo de configuração, acesse como root o diretório `~/gta-ids/scripts/`. Caso seja a primeira execução, use o comando abaixo para dar permissão de execução aos scripts.
 
 ```
-chmod +x rt-tapfp-offline
-chmod +x rt-tapfp-online
+chmod +x temia-nt-offline
+chmod +x temia-nt-online
 ```
 
 Dada a permissão, o comando abaixo pode ser utilizado para executar ferramenta. É necessário substituir `<modo_de_execução>` pelo modo de execução desejado, sendo estes `online` ou `offline`.
 
 ```
-./rt-tapfp-<modo_de_execução>
+./temia-nt-<modo_de_execução>
 ```
