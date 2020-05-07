@@ -509,3 +509,50 @@ curl -sL "https://keyserver.ubuntu.com/pks/lookup?op=get&search=0x2EE0EA64E40A89
 apt-get update
 apt-get install sbt
 ```
+
+## Removendo e adicionando novas máquinas ao aglomerado
+
+Para substituir alguma máquina em falha ou adicionar mais máquinas ao aglomerado, realize os seguintes passos:
+**Atenção:** realizar o procedimento a seguir removerá todos os arquivos do HDFS.
+
+### No nó master 
+
+Invocar o script que interrompe os serviços do HDFS (datanodes e namenodes):
+```
+/opt/hadoop/sbin/stop-all.sh
+```
+### Em todos os nós
+Verificar que os serviços não estão mais rodando: 
+
+```
+root@slave03:~# jps
+121905 Jps
+```
+Remover os metadados do HDFS e formatar o namenode:
+```
+rm -r /tmp/*
+rm -r /opt/hadoop_tmp/hdfs/namenode
+rm -r /opt/hadoop_tmp/hdfs/datanode
+hadoop namenode -format
+```
+Adicionar o nome das novas máquinas nos arquivos de configuração do HDFS (`/opt/hadoop/etc/hadoop/workers`) e do Spark (`/opt/spark/conf/slaves`):
+```
+master # adicionar esta linha caso deseje que o nó mestre também processe as tarefas do Spark
+slave01
+slave02
+slave03
+...
+```
+
+### No nó mestre
+A partir deste momento, o comando `hdfs dfs -ls /user/app` deve retornar um erro. Caso a estrutura de diretórios do HDFS ainda esteja visível no comando, interrompa todos os processos relacionados ao HDFS no nó mestre e formate novamente:
+```
+ps aux | grep hdfs
+kill <número dos processos encontrados no comando anterior>
+hdfs namenode -format
+```
+Finalmente, iniciar os serviços formatados com a nova configuração e verificar que há uma nova estrutura de diretórios em branco: 
+```
+/opt/hadoop/sbin/stop-all.sh
+hdfs dfs -ls /
+```
