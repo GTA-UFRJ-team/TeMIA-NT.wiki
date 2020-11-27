@@ -53,7 +53,7 @@ Instale os requisitos básicos da ferramenta:
 ```
 apt-get update
 apt-get upgrade -y
-apt-get install python-setuptools python-dev build-essential python-pip openssh-server openssh-client openjdk-8-jdk openjdk-8-jre scala python-libpcap git net-tools curl -y
+apt-get install python-setuptools python3-dev build-essential python3-pip openssh-server openssh-client openjdk-8-jdk openjdk-8-jre scala python-libpcap git net-tools curl -y
 pip install numpy sklearn ipython scipy python-geoip python-geoip-geolite2 netifaces scapy kafka-python
 ```
 
@@ -344,7 +344,7 @@ hdfs dfs -put Network* /user/app
 O Apache Spark é responsável por grande parte do processamento da ferramenta, sendo ele o responsável por obter o modelo de classificação, assim como por realizar a classificação dos fluxos conforme eles são adicionados ao Kafka. Ele também trata do envio de mensagens ao Elasticsearch. Primeiramente, baixe o Spark com o comando abaixo:
 
 ```
-wget http://ftp.unicamp.br/pub/apache/spark/spark-2.4.5/spark-2.4.5-bin-hadoop2.7.tgz
+wget https://downloads.apache.org/spark/spark-2.4.7/spark-2.4.7-bin-hadoop2.7.tgz
 ```
 
 Crie um diretório para o Spark, e a seguir extraia o conteúdo do arquivo .tgz neste diretório.
