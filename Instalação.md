@@ -554,5 +554,6 @@ hdfs namenode -format
 Finalmente, iniciar os serviços formatados com a nova configuração e verificar que há uma nova estrutura de diretórios em branco: 
 ```
 /opt/hadoop/sbin/stop-all.sh
+/opt/hadoop/sbin/start-all.sh
 hdfs dfs -ls /
 ```
