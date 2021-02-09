@@ -351,7 +351,7 @@ Crie um diretório para o Spark, e a seguir extraia o conteúdo do arquivo .tgz 
 
 ```
 mkdir -p /opt/spark
-tar xzf spark-2.4.5-bin-hadoop2.7.tgz -C /opt/spark --strip-components=1
+tar xzf spark-2.4.7-bin-hadoop2.7.tgz -C /opt/spark --strip-components=1
 ```
 
 Atualize as variáveis de ambiente para atender ao Spark. Primeiramente abra o arquivo .bashrc com um editor de texto:
