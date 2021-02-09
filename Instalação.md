@@ -93,7 +93,7 @@ apt-get install zookeeperd -y
 Para a ferramenta, o Apache Kafka atua como uma pipeline, sendo responsável por enviar os fluxos conforme estes são abstraídos para a camada de processamento do Spark. Para baixar o Apache Kafka, utilize o link abaixo:
 
 ```
-wget https://downloads.apache.org/kafka/2.4.1/kafka_2.11-2.4.1.tgz
+wget https://archive.apache.org/dist/kafka/2.4.1/kafka_2.11-2.4.1.tgz
 ```
 
 Crie um diretório para o Kafka, e a seguir extraia o conteúdo do arquivo .tgz neste diretório.
