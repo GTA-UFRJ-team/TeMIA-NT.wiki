@@ -14,7 +14,7 @@ Armazenamento: 15GB de espaço disponível
 
 ## Instalação em uma máquina
 
-Primeiramente baixe o script de instalação disponível [neste link](https://raw.githubusercontent.com/GTA-UFRJ-team/gta-ids/stream/scripts/install.sh).
+Primeiramente baixe o script de instalação disponível [neste link](https://raw.githubusercontent.com/GTA-UFRJ-team/TeMIA-NT/master/scripts/install.sh).
 
 Acesse como root o local onde o script foi baixado (usualmente `~/Downloads`). A seguir, use o comando abaixo para dar permissão de execução ao script.
 
