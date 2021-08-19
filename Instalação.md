@@ -53,8 +53,9 @@ Instale os requisitos básicos da ferramenta:
 ```
 apt-get update
 apt-get upgrade -y
-apt-get install python-setuptools python3-dev build-essential python3-pip openssh-server openssh-client openjdk-8-jdk openjdk-8-jre scala python-libpcap git net-tools curl -y
-pip install numpy sklearn ipython scipy python-geoip python-geoip-geolite2 netifaces scapy kafka-python
+apt-get install python-setuptools python3-dev build-essential python3-pip openssh-server openssh-client openjdk-8-jdk openjdk-8-jre scala git net-tools curl libpcap-dev -y
+pip3 install cython
+pip3 install numpy sklearn ipython scipy python-geoip python-geoip-geolite2 netifaces scapy kafka-python python-libpcap
 ```
 
 Caso seu ambiente possua uma firewall ativa, adicione as permissão necessárias para que o Hadoop e o Spark possam realizar a comunicação entre os nós. Isto pode ser feito com o comando abaixo, executando-o em cada nó para todos os IPs que compõem o ambiente.
@@ -116,14 +117,14 @@ systemctl restart zookeeper
 O Hadoop é utilizado na ferramenta pelo seu sistema de armazenamento distribuído de dados (Hadoop Distributed File System - HDFS). Primeiramente, baixe o Hadoop com o comando abaixo:
 
 ```
-wget http://ftp.unicamp.br/pub/apache/hadoop/common/hadoop-3.2.1/hadoop-3.2.1.tar.gz
+wget https://dlcdn.apache.org/hadoop/common/hadoop-3.3.1/hadoop-3.3.1.tar.gz
 ```
 
 Crie um diretório para o Hadoop, e a seguir extraia o conteúdo do arquivo .tar.gz neste diretório.
 
 ```
 mkdir -p /opt/hadoop
-tar -xzvf hadoop-3.2.1.tar.gz -C /opt/hadoop/ --strip-components=1
+tar -xzvf hadoop-3.3.1.tar.gz -C /opt/hadoop/ --strip-components=1
 ```
 
 Atualize as variáveis de ambiente para atender ao Hadoop. Primeiramente abra o arquivo .bashrc com um editor de texto:
