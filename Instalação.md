@@ -48,7 +48,7 @@ Configure o arquivo `/etc/hosts` para que este tenha um formato similar ao apres
 
 Esta configuração deve ser feita de acordo com as configurações de rede do ambiente no qual a ferramenta será instalada. O nó `master` atuará como o mestre dos ambientes Hadoop e Spark, enquanto os nós `slave` atuarão como os escravos. Os nós do Kafka, Elasticsearch e Kibana também são definidos neste arquivo. Os nomes dados devem obrigatoriamente seguir o formato acima; por exemplo, o nó mestre deve ser nomeado `master`.
 
-Certifique-se que o nó `master` pode ser acessado pelas máquinas do ambiente. Execute o comando abaixo, e responda `yes` quando indicado para continuar a conexão:
+Certifique-se que o nó `master` pode ser acessado pelas máquinas do ambiente. Execute o comando abaixo, e responda `yes` quando solicitado para continuar a conexão:
 
 ```
 ssh master
