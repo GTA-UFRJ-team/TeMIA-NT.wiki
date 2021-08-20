@@ -48,6 +48,12 @@ Configure o arquivo `/etc/hosts` para que este tenha um formato similar ao apres
 
 Esta configuração deve ser feita de acordo com as configurações de rede do ambiente no qual a ferramenta será instalada. O nó `master` atuará como o mestre dos ambientes Hadoop e Spark, enquanto os nós `slave` atuarão como os escravos. Os nós do Kafka, Elasticsearch e Kibana também são definidos neste arquivo. Os nomes dados devem obrigatoriamente seguir o formato acima; por exemplo, o nó mestre deve ser nomeado `master`.
 
+Certifique-se que o nó `master` pode ser acessado pelas máquinas do ambiente. Execute o comando abaixo, e responda `yes` quando indicado para continuar a conexão:
+
+```
+ssh master
+```
+
 Instale os requisitos básicos da ferramenta:
 
 ```
@@ -345,14 +351,14 @@ hdfs dfs -put Network* /user/app
 O Apache Spark é responsável por grande parte do processamento da ferramenta, sendo ele o responsável por obter o modelo de classificação, assim como por realizar a classificação dos fluxos conforme eles são adicionados ao Kafka. Ele também trata do envio de mensagens ao Elasticsearch. Primeiramente, baixe o Spark com o comando abaixo:
 
 ```
-wget https://downloads.apache.org/spark/spark-2.4.7/spark-2.4.7-bin-hadoop2.7.tgz
+wget https://ftp.unicamp.br/pub/apache/spark/spark-3.1.2/spark-3.1.2-bin-hadoop3.2.tgz
 ```
 
 Crie um diretório para o Spark, e a seguir extraia o conteúdo do arquivo .tgz neste diretório.
 
 ```
 mkdir -p /opt/spark
-tar xzf spark-2.4.7-bin-hadoop2.7.tgz -C /opt/spark --strip-components=1
+tar xzf spark-3.1.2-bin-hadoop3.2.tgz -C /opt/spark --strip-components=1
 ```
 
 Atualize as variáveis de ambiente para atender ao Spark. Primeiramente abra o arquivo .bashrc com um editor de texto:
@@ -383,7 +389,7 @@ cp $SPARK_HOME/conf/spark-env.sh.template $SPARK_HOME/conf/spark-env.sh
 nano $SPARK_HOME/conf/spark-env.sh
 ```
 
-A seguir, cole no fim do arquivo o bloco de texto abaixo:
+A seguir, cole no fim do arquivo o bloco de texto abaixo (ajuste o valor de SPARK_WORKER_CORES de acordo com a quantidade de núcleos disponíveis na máquina):
 
 ```
 export JAVA_HOME=/usr/lib/jvm/java-8-openjdk-amd64
